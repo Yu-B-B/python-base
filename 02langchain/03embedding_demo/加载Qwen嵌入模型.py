@@ -10,4 +10,6 @@ resp = model.encode([
 ])
 
 print(resp[0])
+print("\n")
+print(resp[1])
 print(len(resp[0]))
