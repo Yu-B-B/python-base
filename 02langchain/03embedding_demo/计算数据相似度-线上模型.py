@@ -3,7 +3,7 @@ import ast
 import numpy as np
 import pandas as pd
 from langchain_huggingface import HuggingFaceEmbeddings
-
+from pathlib import Path
 from my_llm import qwen37_embedding
 
 
@@ -89,5 +89,9 @@ def search_text(input, embedding_file, top=3):
 
 
 if __name__ == '__main__':
-    read_file('../../fine_food_reviews_1k.csv', '../../train.csv')
+    # 用 __file__ 锚定脚本位置，避免相对路径受工作目录影响
+    base_dir = Path(__file__).resolve().parent
+    data_path = base_dir.parent.parent / 'fine_food_reviews_1k.csv'
+    output_path = base_dir / 'train.csv'
+    read_file(str(data_path), str(output_path))
     # search_text('delicious','train.csv')
