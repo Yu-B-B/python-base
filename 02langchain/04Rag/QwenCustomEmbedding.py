@@ -12,7 +12,8 @@ class QwenCustomEmbedding(Embeddings):
 
     # 对文本内容做向量化
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        return self.qwen3_embedding.encode(texts)
+        # encode 返回 numpy 数组，LangChain 需要 list[list[float]]，否则 if embeddings 会歧义
+        return self.qwen3_embedding.encode(texts).tolist()
 
     # 对用户输入内容做向量化
     def embed_query(self, text: str) -> list[float]:
